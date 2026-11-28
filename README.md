@@ -1,3 +1,5 @@
+<p align="center"><img src="hb-classic-banner.svg" alt="Gimlet Works — System administration and privacy tools; Honey Badger Universe" width="960"></p>
+
 # Gimlet Works
 
 **One workbench for system administration, cryptography, and metadata privacy.**
