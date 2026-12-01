@@ -2,6 +2,8 @@
 
 # Gimlet Works
 
+*Honey Badger Universe LLC*
+
 **One workbench for system administration, cryptography, and metadata privacy.**
 
 A single tool registry, one report format, one configuration file, one audit
