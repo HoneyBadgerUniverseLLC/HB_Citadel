@@ -1,4 +1,4 @@
-<p align="center"><img src="hb-classic-banner.svg" alt="Gimlet Works — System administration and privacy tools; Honey Badger Universe" width="960"></p>
+<p align="center"><img src="hb-classic-banner.svg" alt="Gimlet Works — System administration and privacy tools; Honey Badger Universe LLC" width="960"></p>
 
 # Gimlet Works
 
@@ -245,4 +245,4 @@ Requirements: Node 20+, and `gpg` only if you use `crypto.gpg-*`.
 
 MIT — see [LICENSE](LICENSE).
 
-© 2026 Honey Badger Universe
+© 2026 Honey Badger Universe LLC
