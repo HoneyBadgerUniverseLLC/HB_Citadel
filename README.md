@@ -248,3 +248,5 @@ Requirements: Node 22+, and `gpg` only if you use `crypto.gpg-*`.
 MIT — see [LICENSE](LICENSE).
 
 © 2026 Honey Badger Universe LLC
+
+Part of the [Honey Badger Universe workshop](https://github.com/James-HoneyBadger/James-HoneyBadger#philosophy--open-source-commitment). Built for curiosity; shared for anyone interested.
