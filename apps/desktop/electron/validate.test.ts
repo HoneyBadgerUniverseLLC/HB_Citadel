@@ -27,6 +27,14 @@ describe('what a renderer may pass as tool arguments', () => {
     expect(() => validateRunArgs(many)).toThrow(/at most 64 keys/);
   });
 
+  it('refuses reserved keys and excessive aggregate text', () => {
+    for (const key of ['__proto__', 'constructor', 'prototype']) {
+      expect(() => validateRunArgs(Object.fromEntries([[key, 'x']]))).toThrow(/reserved argument/);
+    }
+    expect(() => validateRunArgs({ a: 'x'.repeat(600_000), b: 'x'.repeat(400_001) })).toThrow(/character limit/);
+    expect(validateRunArgs({ text: 'x'.repeat(1_000_000) }).text).toHaveLength(1_000_000);
+  });
+
   it('refuses a container that is not an object of arguments', () => {
     expect(() => validateRunArgs(null)).toThrow(/args must be an object/);
     expect(() => validateRunArgs(['text=hello'])).toThrow(/args must be an object/);

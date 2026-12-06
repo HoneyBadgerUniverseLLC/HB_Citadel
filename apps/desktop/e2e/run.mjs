@@ -28,6 +28,7 @@ import { isLocalScheme } from '../electron/dist/session-policy.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const app = join(here, '..');
+const packagedExecutable = process.env.HB_CITADEL_PACKAGED_EXECUTABLE;
 
 const { _electron: electron } = await import('playwright');
 
@@ -46,7 +47,8 @@ try {
   electronApp = await electron.launch({
     // A fresh profile: preferences and recents live in localStorage, and a
     // previous run's shortcuts would change what the sidebar renders.
-    args: [app, '--ozone-platform=x11', `--user-data-dir=${join(home, 'electron')}`],
+    ...(packagedExecutable ? { executablePath: packagedExecutable } : {}),
+    args: [...(packagedExecutable ? [] : [app]), '--ozone-platform=x11', `--user-data-dir=${join(home, 'electron')}`],
     env: appEnv,
     timeout: 60_000,
   });
@@ -63,7 +65,7 @@ try {
 
   // `show: false` until the renderer is ready, so this waits for a real page.
   await window.waitForSelector('.sidebar', { timeout: 30_000 });
-  assert.equal(await window.title(), 'Gimlet Works');
+  assert.equal(await window.title(), 'HB Citadel');
   step('the window opens on the real page');
 
   // The catalogue comes from the main process over IPC, so a broken channel

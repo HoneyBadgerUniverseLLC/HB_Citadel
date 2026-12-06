@@ -46,9 +46,17 @@ version="$(sed -n "s/^export const VERSION = '\(.*\)';$/\1/p" packages/core/src/
 $M --version | grep -qF "$version"
 check "gimlet-works --version reports $version" $?
 
-$M system-info --format json >"$work/system-info.json"
-jq -e '.data.load.avg_1m' "$work/system-info.json" >/dev/null
-check "system-info reports the load average" $?
+if [ "$(uname -s)" = Linux ]; then
+    $M system-info --format json >"$work/system-info.json" && jq -e '.data.load.avg_1m' "$work/system-info.json" >/dev/null
+    check "system-info reports the load average" $?
+else
+    if $M system-info --format json >"$work/system-info.json" 2>"$work/system-info.err"; then
+        check "system-info refuses an unsupported host" 1
+    else
+        jq -e '.error.code == "unsupported"' "$work/system-info.err" >/dev/null
+        check "system-info refuses an unsupported host" $?
+    fi
+fi
 
 $M disk-usage --format json >"$work/disk-usage.json"
 jq -e '.data | length > 0' "$work/disk-usage.json" >/dev/null
@@ -141,8 +149,8 @@ Claims this script cannot settle, and their evidence:
   packages need Node 22+     debian/control `Depends: nodejs (>= 22)`, and
                              scripts/rehearse-upgrade.sh installs it first
   upgrade survives rollback  ci.yml "rehearsal"
-  no telemetry, no uploads   `npm audit --omit=dev` over the runtime dependency
-                             set, in ci.yml "dependency policy"
+  no observed external requests  desktop Electron e2e checks; dependency audit
+                             is not proof of network isolation
   parsers are fuzzed         packages/engine/test/corpus.test.ts replays the
                              committed corpus; scripts/fuzz-soak.sh runs the
                              targets on demand and records them in

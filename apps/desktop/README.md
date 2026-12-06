@@ -1,4 +1,4 @@
-# The Gimlet Works window
+# The HB Citadel window
 
 An Electron 45 window around `packages/core`. The UI is the same TypeScript the
 CLI renders reports with, and the main process holds the only `Runtime`: the

@@ -1,5 +1,7 @@
 # Roadmap
 
+For current HB Citadel development priorities, see the [December 2026 engineering review](engineering/2026-12-05-review.md). The milestones below are historical, including the former Rust implementation.
+
 Each milestone is a shippable increment. Every item has an acceptance
 criterion so "done" is not a matter of opinion.
 

@@ -49,6 +49,17 @@ describe('desktop profile migration', () => {
     expect(desktopProfilePath(scopedCurrent, root)).toBe(scopedCurrent);
   });
 
+  it('preserves the Gimlet Works profile after the Citadel rename', () => {
+    const citadel = join(root, 'HB Citadel');
+    mkdirSync(current);
+    mkdirSync(citadel);
+    try {
+      expect(desktopProfilePath(citadel, root)).toBe(current);
+      writeFileSync(join(citadel, 'window.json'), '{}');
+      expect(desktopProfilePath(citadel, root)).toBe(citadel);
+    } finally { rmSync(citadel, { recursive: true, force: true }); }
+  });
+
   it('does not silently ignore an invalid profile path', () => {
     writeFileSync(legacy, 'not a directory');
     expect(() => desktopProfilePath(current, root)).toThrow(/not a directory/);

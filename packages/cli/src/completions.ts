@@ -138,7 +138,7 @@ export function manPage(): string {
   const command = (entry: CommandEntry): string =>
     `.TP\n.B ${escape(`${entry.command} ${entry.args}`.trim())}\n${escape(entry.summary)}`;
 
-  return `.TH GIMLET-WORKS 1 "" "gimlet-works ${VERSION}" "Gimlet Works manual"
+  return `.TH GIMLET-WORKS 1 "" "gimlet-works ${VERSION}" "HB Citadel manual"
 .SH NAME
 gimlet-works \\- one workbench for system, crypto, and privacy operations
 .SH SYNOPSIS

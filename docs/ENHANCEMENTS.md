@@ -356,7 +356,7 @@ design, but it is currently only documented in code
 
 ## Explicitly not doing
 
-- **An IDE.** Gimlet Works is a workbench, not an editor. Editors stay editors.
+- **An IDE.** HB Citadel is a workbench, not an editor. Editors stay editors.
 - **A hosted service.** Everything is local; a cloud mode would undo the privacy
   guarantee that makes the toolkit worth using.
 - **Custom cryptographic primitives.** Wrap audited implementations; never

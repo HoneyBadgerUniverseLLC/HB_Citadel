@@ -3,10 +3,11 @@
   "version": "1.2.0",
   "private": true,
   "type": "module",
-  "description": "The Gimlet Works command line",
+  "description": "The HB Citadel command line",
   "bin": {
     "gimlet-works": "./bin/gimlet-works",
-    "gimlet": "./bin/gimlet"
+    "gimlet": "./bin/gimlet",
+    "hb-citadel": "./bin/hb-citadel"
   },
   "scripts": {
     "build": "tsc -b --force",

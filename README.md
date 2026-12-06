@@ -1,8 +1,10 @@
-<p align="center"><img src="hb-classic-banner.svg" alt="Gimlet Works — System administration and privacy tools; Honey Badger Universe LLC" width="960"></p>
+<p align="center"><img src="hb-classic-banner.svg" alt="HB Citadel — System administration and privacy tools; Honey Badger Universe LLC" width="960"></p>
 
-# Gimlet Works
+# HB Citadel
 
 *Honey Badger Universe LLC*
+
+Formerly Gimlet Works. The development branch introduces `hb-citadel` as an additional command; `gimlet-works` and `gimlet` remain compatible. Existing encrypted files and toolkit state retain their original formats and paths.
 
 **One workbench for system administration, cryptography, and metadata privacy.**
 
@@ -10,7 +12,7 @@ A single tool registry, one report format, one configuration file, one audit
 trail — behind a desktop app and a command line that share their implementation.
 
 ```bash
-gimlet-works system-info                       # what is this host doing?
+gimlet-works system-info                       # Linux host inventory
 gimlet-works disk-usage --format json          # what is filling the disk?
 gimlet-works passgen length=32                 # generate a secret
 gimlet-works crypto.encrypt input=notes.txt passphrase_env=NOTES_PASS
@@ -27,7 +29,7 @@ desktop app — which needs no server, no port, and no account.
 
 | Pillar | Capability |
 |---|---|
-| **System** | Host inventory, filesystem utilisation with thresholds |
+| **System** | Host inventory and most host audits on Linux; filesystem utilisation on supported hosts |
 | **Crypto** | Authenticated file encryption (AES-256-GCM, ChaCha20-Poly1305 with Argon2id), encryption to X25519 recipients, a sealed keystore, Ed25519 signing and verification, OpenPGP interop through the system `gpg`, SHA-256, password generation with an entropy budget |
 | **Privacy** | Metadata scan, strip, and verify for JPEG, PNG, and WebP; removal profiles; field-level keep/remove; GPS redaction that preserves the rest of EXIF |
 

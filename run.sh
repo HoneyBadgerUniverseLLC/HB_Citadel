@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and launch Gimlet Works.
+# Build and launch HB Citadel.
 #
 #   ./run.sh              the desktop app (builds it if needed)
 #   ./run.sh --cli ...    the command line, e.g. ./run.sh --cli system-info
@@ -22,7 +22,7 @@ fail() { printf '\033[31mrun: %s\033[0m\n' "$*" >&2; exit 1; }
 
 usage() {
     cat <<'USAGE'
-Build and launch Gimlet Works.
+Build and launch HB Citadel.
 
   ./run.sh                 the desktop app (default)
   ./run.sh --cli <args>    run the command line instead

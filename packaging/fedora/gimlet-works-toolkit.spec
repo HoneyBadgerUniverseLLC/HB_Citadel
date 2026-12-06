@@ -7,7 +7,7 @@ Version:        1.2.0
 Release:        1%{?dist}
 Summary:        Local workbench for system, crypto, and metadata tasks
 License:        MIT
-URL:            https://github.com/James-HoneyBadger/GimletWorks
+URL:            https://github.com/James-HoneyBadger/HB_Citadel
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  nodejs >= 22
 BuildRequires:  npm
@@ -29,7 +29,7 @@ package contains the command line, which runs every tool in process; the desktop
 app is packaged separately.
 
 %prep
-%autosetup -n GimletWorks-%{version}
+%autosetup -n HB_Citadel-%{version}
 
 %build
 npm ci
@@ -40,6 +40,7 @@ npm run build
 ./scripts/stage-package.sh %{buildroot}
 
 %files
+%{_bindir}/hb-citadel
 %{_bindir}/gimlet
 %{_bindir}/gimlet-works
 %{_prefix}/lib/gimlet-works

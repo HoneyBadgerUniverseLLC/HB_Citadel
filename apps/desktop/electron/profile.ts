@@ -28,8 +28,8 @@ export function desktopProfilePath(current: string, appData: string): string {
   if (currentExists && ['window.json', 'Local Storage'].some((entry) => pathExists(join(current, entry)))) {
     return current;
   }
-  for (const legacy of [join(appData, '@gimlet-eye', 'desktop'), join(appData, 'Gimlet Eye')]) {
-    if (directoryExists(legacy)) return legacy;
+  for (const legacy of [join(appData, '@gimlet-works', 'desktop'), join(appData, 'Gimlet Works'), join(appData, '@gimlet-eye', 'desktop'), join(appData, 'Gimlet Eye')]) {
+    if (legacy !== current && directoryExists(legacy)) return legacy;
   }
   return current;
 }

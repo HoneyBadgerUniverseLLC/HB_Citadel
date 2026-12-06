@@ -124,13 +124,14 @@ gimlet-works doctor
 The Debian `gimlet` package is a transitional dependency on `gimlet-works`;
 the Arch and RPM recipes declare the old toolkit package as replaced. The
 desktop `.deb` replaces `gimlet-eye`. AppImages are standalone, and on macOS
-the new `Gimlet Works.app` is a separate application: after checking it, remove
-the old app manually if desired. The Windows NSIS installer retains the old
+the application displays HB Citadel, while the bundle filename remains
+`gimlet-works-desktop.app` for now. Verify the new build before replacing the
+old application. Existing toolkit data remains in place. The Windows NSIS installer retains the old
 upgrade identity; check the installation before removing any old shortcut.
 
 The Electron profile is separate from the toolkit state root. An existing
-`@gimlet-eye/desktop` profile (or `Gimlet Eye` profile) is reused if the new
-profile has no saved app state, preserving window settings and preferences.
+`@gimlet-works/desktop`, `Gimlet Works`, `@gimlet-eye/desktop` or `Gimlet Eye`
+profile is reused if the current profile has no saved app state, preserving window settings and preferences.
 An explicit `--user-data-dir` is respected.
 
 For a Debian CLI rollback, remove the transitional and new packages before

@@ -8,7 +8,7 @@ pkgver=1.2.0
 pkgrel=1
 pkgdesc="Local workbench for system, crypto, and metadata tasks"
 arch=('x86_64' 'aarch64')
-url="https://github.com/James-HoneyBadger/GimletWorks"
+url="https://github.com/James-HoneyBadger/HB_Citadel"
 license=('MIT')
 depends=('gcc-libs' 'nodejs>=22')
 provides=("gimlet-eye-toolkit=$pkgver")
@@ -20,13 +20,13 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/v$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 build() {
-    cd "GimletWorks-$pkgver"
+    cd "HB_Citadel-$pkgver"
     npm ci
     npm run build
 }
 
 package() {
-    cd "GimletWorks-$pkgver"
+    cd "HB_Citadel-$pkgver"
     # One definition of the layout, shared with the deb and rpm recipes.
     ./scripts/stage-package.sh "$pkgdir"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.2.0",
   "type": "module",
-  "description": "Gimlet Works — desktop workbench and command line for system, crypto, and metadata tasks",
+  "description": "HB Citadel \u2014 desktop workbench and command line for system, crypto, and metadata tasks",
   "workspaces": [
     "packages/*",
     "apps/desktop"

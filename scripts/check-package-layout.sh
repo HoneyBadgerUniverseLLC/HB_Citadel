@@ -21,13 +21,14 @@ fail() { printf '\033[31m  FAIL  %s\033[0m\n' "$*" >&2; exit 1; }
 ok() { printf '  ok    %s\n' "$*"; }
 
 # --- the layout the recipes promise -----------------------------------------
-for command in gimlet-works gimlet; do
+for command in hb-citadel gimlet-works gimlet; do
     [ -L "$stage/usr/bin/$command" ] || fail "usr/bin/$command is not a symlink"
     [ -x "$stage/usr/bin/$command" ] || fail "usr/bin/$command has no executable target"
     ok "usr/bin/$command -> $(readlink "$stage/usr/bin/$command")"
 done
 
 for path in \
+    usr/lib/gimlet-works/cli/bin/hb-citadel \
     usr/lib/gimlet-works/cli/bin/gimlet-works \
     usr/lib/gimlet-works/cli/bin/gimlet \
     usr/lib/gimlet-works/cli/dist/main.js \
@@ -50,6 +51,7 @@ export GIMLET_WORKS_HOME="$work/home"
 unset GIMLET_HOME GIMLET_WORKS_SIDECAR GIMLET_SIDECAR || true
 cli="$stage/usr/bin/gimlet-works"
 legacy="$stage/usr/bin/gimlet"
+"$stage/usr/bin/hb-citadel" --version | grep -q '^hb-citadel ' || fail "HB Citadel command did not print a version"
 
 "$cli" --version | grep -q '^gimlet-works ' || fail "the new command did not print a version"
 "$legacy" --version | grep -q '^gimlet ' || fail "the legacy command did not print a version"

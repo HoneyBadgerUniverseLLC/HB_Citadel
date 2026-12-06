@@ -17,7 +17,7 @@ function section(title: string, entries: readonly CommandEntry[]): string {
 }
 
 export function helpText(): string {
-  return `Gimlet Works ${VERSION} — one workbench for system, crypto, and privacy operations
+  return `HB Citadel ${VERSION} — one workbench for system, crypto, and privacy operations
 
 Any tool can be invoked directly: \`gimlet-works system-info\` is shorthand for
 \`gimlet-works run system-info\`. The legacy \`gimlet\` command remains an alias.

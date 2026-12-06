@@ -6,8 +6,8 @@ Maintainer: Gimlet Works maintainers <maintainers@example.invalid>
 # Node 22 into a container to prove that.
 Build-Depends: debhelper-compat (= 13), nodejs (>= 22), npm
 Standards-Version: 4.6.2
-Homepage: https://github.com/James-HoneyBadger/GimletWorks
-Vcs-Git: https://github.com/James-HoneyBadger/GimletWorks.git
+Homepage: https://github.com/James-HoneyBadger/HB_Citadel
+Vcs-Git: https://github.com/James-HoneyBadger/HB_Citadel.git
 Rules-Requires-Root: no
 
 Package: gimlet-works
