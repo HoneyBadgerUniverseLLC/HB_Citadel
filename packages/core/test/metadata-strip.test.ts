@@ -9,7 +9,7 @@
  * exercised on bytes, not on a mock.
  */
 
-import { chmodSync, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { chmodSync, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -230,7 +230,7 @@ describe('privacy.metadata-strip', () => {
       expect(lstatSync(link).isSymbolicLink()).toBe(true);
       expect(statSync(real).size).toBeLessThan(195);
       expect(removableBytes(scan(readFileSync(real)), policyAll())).toBe(0);
-      expect((report.data as { output: string }).output).toBe(real);
+      expect((report.data as { output: string }).output).toBe(realpathSync(real));
     } finally {
       rmSync(work, { recursive: true, force: true });
     }
@@ -249,7 +249,7 @@ describe('privacy.metadata-strip', () => {
       const ctx = { host: nodeHost(), config: defaultConfig(), dryRun: false, paths: pathsUnder(work) };
       const report = await metadataStrip.run(ctx, { input: link });
 
-      expect((report.data as { output: string }).output).toBe(join(nested, 'real.clean.jpg'));
+      expect((report.data as { output: string }).output).toBe(realpathSync(join(nested, 'real.clean.jpg')));
       expect(removableBytes(scan(readFileSync(join(nested, 'real.clean.jpg'))), policyAll())).toBe(0);
       // The link is untouched and still points at the original.
       expect(lstatSync(link).isSymbolicLink()).toBe(true);
