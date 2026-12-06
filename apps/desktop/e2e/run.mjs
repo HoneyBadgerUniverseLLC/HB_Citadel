@@ -28,8 +28,19 @@ import { isLocalScheme } from '../electron/dist/session-policy.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const app = join(here, '..');
+const packagedExecutable = process.env.HB_CITADEL_PACKAGED_EXECUTABLE;
 
 const { _electron: electron } = await import('playwright');
+
+function launch(args, env) {
+  return electron.launch({
+    ...(packagedExecutable ? { executablePath: packagedExecutable } : {}),
+    args: [...(packagedExecutable ? [] : [app]), '--ozone-platform=x11', ...args],
+    env,
+    timeout: 60_000,
+  });
+}
+
 
 const home = mkdtempSync(join(tmpdir(), 'gimlet-e2e-'));
 const appEnv = { ...process.env, GIMLET_WORKS_HOME: home, GIMLET_WORKS_SIDECAR: join(home, 'no-engine') };
@@ -43,13 +54,7 @@ let failure = null;
 let electronApp;
 
 try {
-  electronApp = await electron.launch({
-    // A fresh profile: preferences and recents live in localStorage, and a
-    // previous run's shortcuts would change what the sidebar renders.
-    args: [app, '--ozone-platform=x11', `--user-data-dir=${join(home, 'electron')}`],
-    env: appEnv,
-    timeout: 60_000,
-  });
+  electronApp = await launch([`--user-data-dir=${join(home, 'electron')}`], appEnv);
 
   const window = await electronApp.firstWindow();
 
@@ -63,7 +68,7 @@ try {
 
   // `show: false` until the renderer is ready, so this waits for a real page.
   await window.waitForSelector('.sidebar', { timeout: 30_000 });
-  assert.equal(await window.title(), 'Gimlet Works');
+  assert.equal(await window.title(), 'HB Citadel');
   step('the window opens on the real page');
 
   // The catalogue comes from the main process over IPC, so a broken channel
@@ -140,11 +145,7 @@ try {
     const legacy = join(config, '@gimlet-eye', 'desktop');
     const env = { ...appEnv, XDG_CONFIG_HOME: config };
 
-    electronApp = await electron.launch({
-      args: [app, '--ozone-platform=x11', `--user-data-dir=${legacy}`],
-      env,
-      timeout: 60_000,
-    });
+    electronApp = await launch([`--user-data-dir=${legacy}`], env);
     const seed = await electronApp.firstWindow();
     await seed.waitForSelector('.sidebar');
     await seed.evaluate(() => {
@@ -154,7 +155,7 @@ try {
     await electronApp.close();
     electronApp = undefined;
 
-    electronApp = await electron.launch({ args: [app, '--ozone-platform=x11'], env, timeout: 60_000 });
+    electronApp = await launch([], env);
     const migrated = await electronApp.firstWindow();
     await migrated.waitForSelector('.sidebar');
     assert.equal(await electronApp.evaluate(({ app }) => app.getPath('userData')), legacy);
@@ -164,7 +165,7 @@ try {
     await electronApp.close();
     electronApp = undefined;
 
-    electronApp = await electron.launch({ args: [app, '--ozone-platform=x11'], env, timeout: 60_000 });
+    electronApp = await launch([], env);
     assert.equal(await electronApp.evaluate(({ app }) => app.getPath('userData')), legacy);
     step('legacy desktop preferences survive migration and restart');
   }

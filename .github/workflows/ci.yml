@@ -253,3 +253,32 @@ jobs:
         run: npm audit --omit=dev --audit-level=moderate
       - name: Audit build dependencies
         run: npm audit --audit-level=high
+
+  desktop-package-smoke:
+    name: desktop package smoke (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: node packages/cli/bin/hb-citadel --version
+      - run: node packages/cli/bin/hb-citadel crypto.sha256 text=hello --format json
+        env:
+          GIMLET_WORKS_HOME: ${{ runner.temp }}/citadel-smoke-home
+      - run: npm run build:desktop
+      - name: Build unsigned unpacked desktop package
+        working-directory: apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm exec -- electron-builder --dir --publish never

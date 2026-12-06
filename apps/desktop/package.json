@@ -1,11 +1,11 @@
 {
   "name": "@gimlet-works/desktop",
-  "productName": "Gimlet Works",
+  "productName": "HB Citadel",
   "desktopName": "gimlet-works-desktop.desktop",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
-  "description": "Gimlet Works desktop workbench",
+  "description": "HB Citadel desktop workbench",
   "main": "electron/dist/main.js",
   "scripts": {
     "dev": "npm run build:ui && npm run electron:start",
@@ -35,7 +35,7 @@
   },
   "build": {
     "appId": "dev.gimletworks.desktop",
-    "productName": "Gimlet Works",
+    "productName": "HB Citadel",
     "directories": {
       "output": "release"
     },
@@ -50,7 +50,7 @@
         "AppImage"
       ],
       "category": "Utility",
-      "maintainer": "Gimlet Works contributors",
+      "maintainer": "Honey Badger Universe LLC",
       "syncDesktopName": true
     },
     "mac": {
@@ -78,6 +78,6 @@
     "executableName": "gimlet-works-desktop",
     "artifactName": "gimlet-works-desktop-${version}-${arch}.${ext}"
   },
-  "author": "Gimlet Works contributors",
-  "homepage": "https://github.com/James-HoneyBadger/GimletWorks"
+  "author": "Honey Badger Universe LLC",
+  "homepage": "https://github.com/James-HoneyBadger/HB_Citadel"
 }

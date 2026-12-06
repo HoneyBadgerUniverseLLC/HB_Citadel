@@ -118,9 +118,9 @@ function senderIsWindow(event: Electron.IpcMainInvokeEvent): boolean {
 function showAbout(): void {
   const options = {
     type: 'info' as const,
-    title: 'About Gimlet Works',
-    message: `Gimlet Works ${app.getVersion()}`,
-    detail: `Electron ${process.versions.electron} · Chromium ${process.versions.chrome} · Node ${process.versions.node}\n\nEverything runs locally: nothing leaves this machine.`,
+    title: 'About HB Citadel',
+    message: `HB Citadel ${app.getVersion()}`,
+    detail: `Electron ${process.versions.electron} · Chromium ${process.versions.chrome} · Node ${process.versions.node}\n\nHoney Badger Universe LLC\n\nLocal-first system, cryptography and privacy tools.`,
     buttons: ['OK'],
   };
   const parent = BrowserWindow.getFocusedWindow();

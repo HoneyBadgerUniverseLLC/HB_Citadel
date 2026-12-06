@@ -5,6 +5,7 @@
 # build root, so they cannot drift from each other or from the layout the CLI
 # looks for at run time:
 #
+#   usr/bin/hb-citadel                     the new command
 #   usr/bin/gimlet-works                    the primary command
 #   usr/bin/gimlet                          the compatibility alias
 #   usr/lib/gimlet-works/cli/{bin,dist}     the command line
@@ -49,6 +50,7 @@ cp -r node_modules/@noble/hashes "$lib/node_modules/@noble/hashes"
 ln -sfn ../../core "$lib/node_modules/@gimlet-works/core"
 ln -sfn ../../engine "$lib/node_modules/@gimlet-works/engine"
 
+ln -sfn ../lib/gimlet-works/cli/bin/hb-citadel "$dest/usr/bin/hb-citadel"
 ln -sfn ../lib/gimlet-works/cli/bin/gimlet-works "$dest/usr/bin/gimlet-works"
 ln -sfn ../lib/gimlet-works/cli/bin/gimlet "$dest/usr/bin/gimlet"
 

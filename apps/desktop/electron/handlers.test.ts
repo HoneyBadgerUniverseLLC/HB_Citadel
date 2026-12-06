@@ -98,6 +98,7 @@ describe('the IPC surface', () => {
     await expect(call('gimlet-works:audit', 0)).resolves.toMatchObject({ limit: 50 });
     await expect(call('gimlet-works:audit', 1.5)).resolves.toMatchObject({ limit: 50 });
     await expect(call('gimlet-works:audit', 7)).resolves.toMatchObject({ limit: 7 });
+    await expect(call('gimlet-works:audit', 1_000_000)).resolves.toMatchObject({ limit: 1000 });
   });
 
   it('passes the picker mode through', async () => {

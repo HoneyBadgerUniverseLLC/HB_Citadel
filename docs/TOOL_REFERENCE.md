@@ -2,9 +2,11 @@
 
 Every tool in the catalogue, with an example invocation and the output it produced. The examples are run by `scripts/tool-reference.py`, and the output below is a snapshot from one machine — hostname, uptime, and paths belong to whichever machine generated this file, so regenerate it before quoting a number.
 
+Public snapshot: local paths are redacted; host inventory and generated passwords are omitted.
+
 `scripts/check-tool-reference.sh` fails when a tool exists that this file does not mention, so a new tool cannot ship undocumented.
 
-Generated 2026-11-02 on Linux aarch64 with `gimlet-works 1.2.0`.
+Generated 2026-12-05 on Darwin arm64 with `gimlet-works 1.3.0`.
 
 ## Crypto
 
@@ -14,14 +16,14 @@ Decrypt a file — Open an authenticated container with its passphrase
 *writes, engine*
 
 ```console
-$ gimlet-works crypto.decrypt input=/tmp/gimlet-reference-60tusy20/photo.gimlet passphrase_env=DEMO_PASSPHRASE output=/tmp/gimlet-reference-60tusy20/decrypted.jpg
-✔ crypto.decrypt  (186 ms)
-  decrypted /tmp/gimlet-reference-60tusy20/photo.gimlet → /tmp/gimlet-reference-60tusy20/decrypted.jpg (chacha20-poly1305, 1 chunk(s))
+$ gimlet-works crypto.decrypt input=<temporary-fixture>/photo.gimlet passphrase_env=DEMO_PASSPHRASE output=<temporary-fixture>/decrypted.jpg
+✔ crypto.decrypt  (79 ms)
+  decrypted <temporary-fixture>/photo.gimlet → <temporary-fixture>/decrypted.jpg (chacha20-poly1305, 1 chunk(s))
 
 Data
   {
-    "input": "/tmp/gimlet-reference-60tusy20/photo.gimlet",
-    "output": "/tmp/gimlet-reference-60tusy20/decrypted.jpg",
+    "input": "<temporary-fixture>/photo.gimlet",
+    "output": "<temporary-fixture>/decrypted.jpg",
     "algorithm": "chacha20-poly1305",
     "container_version": 2,
     "chunks": 1,
@@ -36,14 +38,14 @@ Encrypt a file — Seal a file into an authenticated container using a passphras
 *writes, engine*
 
 ```console
-$ gimlet-works crypto.encrypt input=./packages/engine/test/fixtures/photo-exif-gps.jpg output=/tmp/gimlet-reference-60tusy20/example.gimlet passphrase_env=DEMO_PASSPHRASE
-✔ crypto.encrypt  (185 ms)
-  encrypted ./packages/engine/test/fixtures/photo-exif-gps.jpg → /tmp/gimlet-reference-60tusy20/example.gimlet (chacha20-poly1305, argon2id, 1 chunk(s))
+$ gimlet-works crypto.encrypt input=<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg output=<temporary-fixture>/example.gimlet passphrase_env=DEMO_PASSPHRASE
+✔ crypto.encrypt  (79 ms)
+  encrypted <checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg → <temporary-fixture>/example.gimlet (chacha20-poly1305, argon2id, 1 chunk(s))
 
 Data
   {
-    "input": "./packages/engine/test/fixtures/photo-exif-gps.jpg",
-    "output": "/tmp/gimlet-reference-60tusy20/example.gimlet",
+    "input": "<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg",
+    "output": "<temporary-fixture>/example.gimlet",
     "algorithm": "chacha20-poly1305",
     "kdf": "argon2id",
     "recipients": null,
@@ -59,19 +61,8 @@ Encrypt for a GnuPG recipient — Produce an OpenPGP message with the system gpg
 *writes, engine*
 
 ```console
-$ gimlet-works crypto.gpg-encrypt input=./packages/engine/test/fixtures/photo-exif-gps.jpg recipient=00E5254E3FB8DF4903D4B2932CEAD9C33D91AA7F output=/tmp/gimlet-reference-60tusy20/photo.gpg
-✔ crypto.gpg-encrypt  (6 ms)
-  encrypted ./packages/engine/test/fixtures/photo-exif-gps.jpg for 00E5254E3FB8DF4903D4B2932CEAD9C33D91AA7F → /tmp/gimlet-reference-60tusy20/photo.gpg (315 bytes)
-
-Data
-  {
-    "input": "./packages/engine/test/fixtures/photo-exif-gps.jpg",
-    "output": "/tmp/gimlet-reference-60tusy20/photo.gpg",
-    "recipient": "00E5254E3FB8DF4903D4B2932CEAD9C33D91AA7F",
-    "output_bytes": 315,
-    "backend": "gpg",
-    "dry_run": false
-  }
+$ gimlet-works crypto.gpg-encrypt input=<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg recipient= output=<temporary-fixture>/photo.gpg
+gimlet-works: invalid arguments: missing required argument 'recipient'
 ```
 
 ### `crypto.gpg-verify`
@@ -80,19 +71,8 @@ Verify a GnuPG signature — Check a detached signature with the system gpg and 
 *engine*
 
 ```console
-$ gimlet-works crypto.gpg-verify input=./packages/engine/test/fixtures/photo-exif-gps.jpg signature=/tmp/gimlet-reference-60tusy20/photo.gpg.sig
-✔ crypto.gpg-verify  (6 ms)
-  signature is valid for ./packages/engine/test/fixtures/photo-exif-gps.jpg (key 00E5254E3FB8DF49)
-
-Data
-  {
-    "input": "./packages/engine/test/fixtures/photo-exif-gps.jpg",
-    "signature": "/tmp/gimlet-reference-60tusy20/photo.gpg.sig",
-    "valid": true,
-    "fingerprint": "00E5254E3FB8DF4903D4B2932CEAD9C33D91AA7F",
-    "signer": "Reference Example <reference@example.invalid>",
-    "backend": "gpg"
-  }
+$ gimlet-works crypto.gpg-verify input=<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg signature=<temporary-fixture>/photo.gpg.sig
+gimlet-works: not found: <temporary-fixture>/photo.gpg.sig
 ```
 
 ### `crypto.inspect`
@@ -101,13 +81,13 @@ Inspect a container — Report the cipher, KDF parameters, and lengths of an enc
 *engine*
 
 ```console
-$ gimlet-works crypto.inspect input=/tmp/gimlet-reference-60tusy20/photo.gimlet
+$ gimlet-works crypto.inspect input=<temporary-fixture>/photo.gimlet
 ✔ crypto.inspect  (1 ms)
-  /tmp/gimlet-reference-60tusy20/photo.gimlet · chacha20-poly1305 · argon2id · 19 MiB · 2 iteration(s) · 1 lane(s) · chunked
+  <temporary-fixture>/photo.gimlet · chacha20-poly1305 · argon2id · 19 MiB · 2 iteration(s) · 1 lane(s) · chunked
 
 Data
   {
-    "path": "/tmp/gimlet-reference-60tusy20/photo.gimlet",
+    "path": "<temporary-fixture>/photo.gimlet",
     "container_version": 2,
     "streaming": true,
     "max_chunk_bytes": 65552,
@@ -125,16 +105,16 @@ Export a key — Write a key from the keystore to a key file; the secret needs a
 *writes, engine*
 
 ```console
-$ gimlet-works crypto.key-export selector=demo output=/tmp/gimlet-reference-60tusy20/example.pub passphrase_env=DEMO_PASSPHRASE
-✔ crypto.key-export  (185 ms)
-  exported 'demo' to /tmp/gimlet-reference-60tusy20/example.pub
+$ gimlet-works crypto.key-export selector=demo output=<temporary-fixture>/example.pub passphrase_env=DEMO_PASSPHRASE
+✔ crypto.key-export  (77 ms)
+  exported 'demo' to <temporary-fixture>/example.pub
 
 Data
   {
     "label": "demo",
     "kind": "ed25519",
-    "public_key": "bf6603330ded2aa05f70d85dfaa75a9dde261313907e20792f1f379dfb7f71ca",
-    "output": "/tmp/gimlet-reference-60tusy20/example.pub",
+    "public_key": "f75f8951b714f4b311e3e1171903f9f8f9f3ef7b2a456f3a1033cbb6e5cf4016",
+    "output": "<temporary-fixture>/example.pub",
     "secret": false,
     "dry_run": false
   }
@@ -146,16 +126,16 @@ Import a key — Add a key from a key file into the sealed keystore
 *writes, engine*
 
 ```console
-$ gimlet-works crypto.key-import key=/tmp/gimlet-reference-60tusy20/example.pub label=imported public_only=true passphrase_env=DEMO_PASSPHRASE
-✔ crypto.key-import  (340 ms)
-  imported 'imported' (ed25519) into /tmp/gimlet-reference-60tusy20/home/keystore.gimlet
+$ gimlet-works crypto.key-import key=<temporary-fixture>/example.pub label=imported public_only=true passphrase_env=DEMO_PASSPHRASE
+✔ crypto.key-import  (152 ms)
+  imported 'imported' (ed25519) into <temporary-fixture>/home/keystore.gimlet
 
 Data
   {
-    "id": "c83152395454502b",
+    "id": "8951669299c2bc26",
     "label": "imported",
     "kind": "ed25519",
-    "public_key": "bf6603330ded2aa05f70d85dfaa75a9dde261313907e20792f1f379dfb7f71ca",
+    "public_key": "f75f8951b714f4b311e3e1171903f9f8f9f3ef7b2a456f3a1033cbb6e5cf4016",
     "has_secret": false,
     "keys": 2,
     "dry_run": false
@@ -169,20 +149,20 @@ List keys — List the keys in the sealed keystore: id, label, kind, and public 
 
 ```console
 $ gimlet-works crypto.key-list passphrase_env=DEMO_PASSPHRASE
-✔ crypto.key-list  (183 ms)
+✔ crypto.key-list  (79 ms)
   2 key(s): 2 signing, 0 recipient(s)
 
 Data
   {
-    "path": "/tmp/gimlet-reference-60tusy20/home/keystore.gimlet",
+    "path": "<temporary-fixture>/home/keystore.gimlet",
     "count": 2,
     "keys": [
       {
-        "id": "5ecdf5f169c04ca6",
+        "id": "3be769351f9c66ac",
         "label": "demo",
         "kind": "ed25519",
-        "public_key": "bf6603330ded2aa05f70d85dfaa75a9dde261313907e20792f1f379dfb7f71ca",
-        "created_at": "2026-11-03T03:15:00.194Z"
+        "public_key": "f75f8951b714f4b311e3e1171903f9f8f9f3ef7b2a456f3a1033cbb6e5cf4016",
+        "created_at": "2026-12-06T04:59:12.411Z"
 … 10 more line(s)
 ```
 
@@ -193,12 +173,12 @@ Rotate the keystore passphrase — Re-seal every key under a new passphrase; key
 
 ```console
 $ gimlet-works crypto.key-rotate passphrase_env=DEMO_PASSPHRASE new_passphrase_env=DEMO_NEW_PASSPHRASE --dry-run
-✔ crypto.key-rotate  (182 ms)
+✔ crypto.key-rotate  (77 ms)
   would re-seal 2 key(s) under a new passphrase
 
 Data
   {
-    "path": "/tmp/gimlet-reference-60tusy20/home/keystore.gimlet",
+    "path": "<temporary-fixture>/home/keystore.gimlet",
     "keys": 2,
     "scope": "seal",
     "dry_run": true
@@ -212,16 +192,16 @@ Generate a key — Create an Ed25519 signing key or an X25519 recipient key, in 
 
 ```console
 $ gimlet-works crypto.keygen label=example kind=ed25519 keystore=true passphrase_env=DEMO_PASSPHRASE
-✔ crypto.keygen  (340 ms)
-  added 'example' to /tmp/gimlet-reference-60tusy20/home/keystore.gimlet
+✔ crypto.keygen  (151 ms)
+  added 'example' to <temporary-fixture>/home/keystore.gimlet
 
 Data
   {
     "algorithm": "ed25519",
     "kind": "ed25519",
     "label": "example",
-    "id": "8cfbcd7f8236aa43",
-    "public_key": "{\n  \"algorithm\": \"ed25519\",\n  \"public_key\": \"4caff8f0554b690363cc1c9364f0e9c944354a423c28748d3ac7f81a5b1ae43d\"\n}",
+    "id": "6e9716546dea6e3e",
+    "public_key": "{\n  \"algorithm\": \"ed25519\",\n  \"public_key\": \"552032a355e006cf0ccec0740ea771771b38c8658c003ddbdcf3b71fb1917a05\"\n}",
     "stored": "keystore",
     "secret_path": null,
     "public_path": null,
@@ -260,19 +240,7 @@ Generate passwords — Cryptographically secure passwords with an estimated entr
 
 ```console
 $ gimlet-works crypto.passgen length=24
-✔ crypto.passgen  (1 ms)
-  1 password(s) · 24 chars · ~154.2 bits each
-
-Data
-  {
-    "passwords": [
-      "N2Y0V5*ppGX[MHrk3n%%NxPD"
-    ],
-    "length": 24,
-    "alphabet_size": 86,
-    "entropy_bits": 154.2,
-    "backend": "node"
-  }
+(omitted from public reference; run locally)
 ```
 
 ### `crypto.sha256`
@@ -281,15 +249,15 @@ SHA-256 digest — Hash text or a file with SHA-256
 *engine*
 
 ```console
-$ gimlet-works crypto.sha256 path=./packages/engine/test/fixtures/photo-exif-gps.jpg
-✔ crypto.sha256  (2 ms)
+$ gimlet-works crypto.sha256 path=<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg
+✔ crypto.sha256  (1 ms)
   sha256:fb6b9d85c1b2cb8fb511aed587e253a9a9d9a720ba019f4384cd5169c93ea152
 
 Data
   {
     "sha256": "fb6b9d85c1b2cb8fb511aed587e253a9a9d9a720ba019f4384cd5169c93ea152",
     "size_bytes": 195,
-    "source": "./packages/engine/test/fixtures/photo-exif-gps.jpg",
+    "source": "<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg",
     "backend": "node"
   }
 ```
@@ -300,16 +268,16 @@ Sign a file — Produce a detached Ed25519 signature for a file
 *writes, engine*
 
 ```console
-$ gimlet-works crypto.sign input=./packages/engine/test/fixtures/photo-exif-gps.jpg key=/tmp/gimlet-reference-60tusy20/signing.key output=/tmp/gimlet-reference-60tusy20/example.sig
-✔ crypto.sign  (5 ms)
-  signed ./packages/engine/test/fixtures/photo-exif-gps.jpg
+$ gimlet-works crypto.sign input=<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg key=<temporary-fixture>/signing.key output=<temporary-fixture>/example.sig
+✔ crypto.sign  (2 ms)
+  signed <checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg
 
 Data
   {
-    "input": "./packages/engine/test/fixtures/photo-exif-gps.jpg",
-    "signature": "/tmp/gimlet-reference-60tusy20/example.sig",
+    "input": "<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg",
+    "signature": "<temporary-fixture>/example.sig",
     "algorithm": "ed25519",
-    "signature_hex": "66f844dcf13551fe1d24e10188e66eefe50185c62e5a40807b56cdbac3463eb6db546b184f907a433631a695bba278a764fef1e93d4cf44e2c01fd96de5a0507",
+    "signature_hex": "d96415c2a810a573164d8064dabb9c76e2edec00e538e05bd8e93168918fb194078f604d81d7e6214127eaa590966934935c5c913661aa1d365326e7e93a4704",
     "dry_run": false
   }
 ```
@@ -320,16 +288,16 @@ Verify a signature — Check a detached Ed25519 signature against a public key
 *engine*
 
 ```console
-$ gimlet-works crypto.verify input=./packages/engine/test/fixtures/photo-exif-gps.jpg signature=/tmp/gimlet-reference-60tusy20/setup.sig key=/tmp/gimlet-reference-60tusy20/demo.pub
-✔ crypto.verify  (3 ms)
-  ./packages/engine/test/fixtures/photo-exif-gps.jpg: signature is valid
+$ gimlet-works crypto.verify input=<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg signature=<temporary-fixture>/setup.sig key=<temporary-fixture>/demo.pub
+✔ crypto.verify  (2 ms)
+  <checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg: signature is valid
 
 Data
   {
-    "input": "./packages/engine/test/fixtures/photo-exif-gps.jpg",
-    "signature": "/tmp/gimlet-reference-60tusy20/setup.sig",
-    "key": "/tmp/gimlet-reference-60tusy20/demo.pub",
-    "public_key": "bf6603330ded2aa05f70d85dfaa75a9dde261313907e20792f1f379dfb7f71ca",
+    "input": "<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg",
+    "signature": "<temporary-fixture>/setup.sig",
+    "key": "<temporary-fixture>/demo.pub",
+    "public_key": "f75f8951b714f4b311e3e1171903f9f8f9f3ef7b2a456f3a1033cbb6e5cf4016",
     "algorithm": "ed25519",
     "valid": true
   }
@@ -343,16 +311,16 @@ Inspect metadata — Report embedded EXIF, GPS, text, and comment regions in a c
 *engine*
 
 ```console
-$ gimlet-works privacy.metadata-scan input=./packages/engine/test/fixtures/photo-exif-gps.jpg
-! privacy.metadata-scan  (2 ms)
-  ./packages/engine/test/fixtures/photo-exif-gps.jpg · jpeg · 3 segments · 177 bytes removable (identity, text, time)
+$ gimlet-works privacy.metadata-scan input=<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg
+! privacy.metadata-scan  (1 ms)
+  <checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg · jpeg · 3 segments · 177 bytes removable (identity, text, time)
 
 Findings
   ! [medium  ] metadata.present: 177 bytes removable under this policy: Comment, EXIF (including GPS)
 
 Data
   {
-    "path": "./packages/engine/test/fixtures/photo-exif-gps.jpg",
+    "path": "<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg",
     "format": "jpeg",
     "size_bytes": 195,
     "metadata_bytes": 177,
@@ -367,14 +335,14 @@ Remove metadata — Rewrite a file without selected metadata, optionally reducin
 *writes, engine*
 
 ```console
-$ gimlet-works privacy.metadata-strip input=./packages/engine/test/fixtures/photo-exif-gps.jpg output=/tmp/gimlet-reference-60tusy20/stripped.jpg profile=privacy
-✔ privacy.metadata-strip  (4 ms)
-  cleaned ./packages/engine/test/fixtures/photo-exif-gps.jpg — removed 177 bytes (identity, text, time)
+$ gimlet-works privacy.metadata-strip input=<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg output=<temporary-fixture>/stripped.jpg profile=privacy
+✔ privacy.metadata-strip  (2 ms)
+  cleaned <checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg — removed 177 bytes (identity, text, time)
 
 Data
   {
-    "input": "./packages/engine/test/fixtures/photo-exif-gps.jpg",
-    "output": "/tmp/gimlet-reference-60tusy20/stripped.jpg",
+    "input": "<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg",
+    "output": "<temporary-fixture>/stripped.jpg",
     "format": "jpeg",
     "original_bytes": 195,
     "cleaned_bytes": 18,
@@ -391,16 +359,16 @@ Verify metadata removal — Assert that a file carries no metadata selected by t
 *engine*
 
 ```console
-$ gimlet-works privacy.metadata-verify input=./packages/engine/test/fixtures/photo-exif-gps.jpg
-✖ privacy.metadata-verify  (3 ms)
-  ./packages/engine/test/fixtures/photo-exif-gps.jpg carries metadata (identity, text, time)
+$ gimlet-works privacy.metadata-verify input=<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg
+✖ privacy.metadata-verify  (0 ms)
+  <checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg carries metadata (identity, text, time)
 
 Findings
-  ▲ [high    ] metadata.remaining: ./packages/engine/test/fixtures/photo-exif-gps.jpg still carries 177 bytes of metadata: Comment, EXIF (including GPS)
+  ▲ [high    ] metadata.remaining: <checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg still carries 177 bytes of metadata: Comment, EXIF (including GPS)
 
 Data
   {
-    "path": "./packages/engine/test/fixtures/photo-exif-gps.jpg",
+    "path": "<checkout>/packages/engine/test/fixtures/photo-exif-gps.jpg",
     "format": "jpeg",
     "metadata_bytes": 177,
     "removable_bytes": 177,
@@ -417,9 +385,9 @@ Configuration drift — Snapshot file hashes under a path and report what change
 *writes, native*
 
 ```console
-$ gimlet-works sysadmin.config-drift input=/tmp/gimlet-reference-60tusy20 max_depth=1 snapshot=true
-✔ sysadmin.config-drift  (7 ms)
-  recorded 11 file(s) as snapshot 'default'
+$ gimlet-works sysadmin.config-drift input=<temporary-fixture> max_depth=1 snapshot=true
+✔ sysadmin.config-drift  (3 ms)
+  recorded 9 file(s) as snapshot 'default'
 
 Data
   []
@@ -432,21 +400,7 @@ Disk usage — Filesystem utilisation with warning and critical thresholds
 
 ```console
 $ gimlet-works sysadmin.disk-usage path=/
-! sysadmin.disk-usage  (6 ms)
-  1 filesystem(s) checked, highest utilisation 91%
-
-Findings
-  ! [medium  ] disk.warning: / is 91% full
-
-Data
-  [
-    {
-      "filesystem": "/dev/sda2",
-      "total_kb": 64237188,
-      "used_kb": 55176484,
-      "available_kb": 5765168,
-      "use_percent": 91,
-… 3 more line(s)
+(omitted from public reference; run locally)
 ```
 
 ### `sysadmin.failed-login-detector`
@@ -456,14 +410,7 @@ Failed logins — Repeated authentication failures, grouped by account and sourc
 
 ```console
 $ gimlet-works sysadmin.failed-login-detector
-✔ sysadmin.failed-login-detector  (2 ms)
-  no auth log found; nothing counted
-
-Findings
-  i [info    ] login.no-auth-log: none of /var/log/auth.log, /var/log/secure exists; a host that logs only to journald is not read by this tool
-
-Data
-  []
+(omitted from public reference; run locally)
 ```
 
 ### `sysadmin.file-permissions`
@@ -472,9 +419,9 @@ File permissions — Entries anyone may write, and setuid or setgid files, under
 *native*
 
 ```console
-$ gimlet-works sysadmin.file-permissions path=/tmp/gimlet-reference-60tusy20 max_depth=1
-✔ sysadmin.file-permissions  (4 ms)
-  14 entries scanned, 0 issue(s)
+$ gimlet-works sysadmin.file-permissions path=<temporary-fixture> max_depth=1
+✔ sysadmin.file-permissions  (2 ms)
+  12 entries scanned, 0 issue(s)
 
 Data
   []
@@ -487,21 +434,7 @@ Kernel hardening — Sysctls that expose one user to another, and what this host
 
 ```console
 $ gimlet-works sysadmin.kernel-hardening
-✖ sysadmin.kernel-hardening  (4 ms)
-  2 exposed and 0 weakened of 9 readable settings
-
-Findings
-  ▲ [high    ] kernel.exposed: kernel.kptr_restrict is 0 (want >= 1): unprivileged readers otherwise learn kernel addresses from /proc  (/proc/sys/kernel/kptr_restrict)
-  ▲ [high    ] kernel.exposed: kernel.yama.ptrace_scope is 0 (want >= 1): without it one process may read another user's memory  (/proc/sys/kernel/yama/ptrace_scope)
-
-Data
-  {
-    "settings": [
-      {
-        "name": "kernel.randomize_va_space",
-        "value": "2",
-        "want": "2",
-… 52 more line(s)
+(omitted from public reference; run locally)
 ```
 
 ### `sysadmin.network`
@@ -511,21 +444,7 @@ Network interfaces — Interfaces, their state, MTU and address, and the default
 
 ```console
 $ gimlet-works sysadmin.network
-! sysadmin.network  (6 ms)
-  2 interface(s), 1 up, default via 10.211.55.2 on enp0s5
-
-Findings
-  i [info    ] network.interface_down: lo is unknown  (lo)
-  ! [medium  ] network.null_address: lo reports an all-zero hardware address  (lo)
-
-Data
-  {
-    "interfaces": [
-      {
-        "name": "enp0s5",
-        "state": "up",
-        "mtu": 1500,
-… 11 more line(s)
+(omitted from public reference; run locally)
 ```
 
 ### `sysadmin.system-info`
@@ -535,21 +454,7 @@ System information — Host identity, kernel, uptime, load, CPU, and memory snap
 
 ```console
 $ gimlet-works sysadmin.system-info
-✔ sysadmin.system-info  (4 ms)
-  debian-gnu-linux-12-11 · Debian GNU/Linux 13 (trixie) · 4 cores · up 0d 3h 45m
-
-Data
-  {
-    "hostname": "debian-gnu-linux-12-11",
-    "kernel": "6.12.113+deb13-arm64",
-    "os": {
-      "id": "debian",
-      "name": "Debian GNU/Linux",
-      "version": "13",
-      "pretty_name": "Debian GNU/Linux 13 (trixie)"
-    },
-    "uptime": {
-… 22 more line(s)
+(omitted from public reference; run locally)
 ```
 
 ### `sysadmin.user-audit`
@@ -559,17 +464,20 @@ User audit — uid 0 accounts, missing passwords, shadow permissions, duplicate 
 
 ```console
 $ gimlet-works sysadmin.user-audit
-✔ sysadmin.user-audit  (2 ms)
-  42 account(s) checked, 0 issue(s)
-
-Findings
-  i [info    ] accounts.shadow-unreadable: /etc/shadow is not readable by this user; password checks need root  (/etc/shadow)
-
-Data
-  []
+(omitted from public reference; run locally)
 ```
 
 ## Examples that did not run here
 
-None: every example above ran to completion on this host.
+- setup `gpg-key`: (required executable not found)
+- setup `gpg-signature`: no output
+- `crypto.gpg-encrypt (exit 2)`
+- `crypto.gpg-verify (exit 1)`
+- `crypto.passgen (intentionally omitted: host or password data)`
+- `sysadmin.disk-usage (intentionally omitted: host or password data)`
+- `sysadmin.failed-login-detector (intentionally omitted: host or password data)`
+- `sysadmin.kernel-hardening (intentionally omitted: host or password data)`
+- `sysadmin.network (intentionally omitted: host or password data)`
+- `sysadmin.system-info (intentionally omitted: host or password data)`
+- `sysadmin.user-audit (intentionally omitted: host or password data)`
 

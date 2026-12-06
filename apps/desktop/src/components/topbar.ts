@@ -15,8 +15,8 @@ export function renderTopbar(state: AppState): string {
   return `
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark" aria-hidden="true">G</span>
-        <span class="brand-name">Gimlet <em>Works</em></span>
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span class="brand-name">HB <em>Citadel</em></span>
       </div>
 
       <button class="search search--trigger" id="open-palette" type="button" data-palette-open

@@ -7,8 +7,8 @@ than three without.
 ## Set up
 
 ```bash
-git clone https://github.com/James-HoneyBadger/GimletWorks
-cd GimletWorks
+git clone https://github.com/James-HoneyBadger/HB_Citadel
+cd HB_Citadel
 
 npm install                                   # CLI + desktop + tests
 npm run build                                 # every package and the CLI

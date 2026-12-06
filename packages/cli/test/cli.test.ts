@@ -128,10 +128,11 @@ describe('command parsing', () => {
       const script = completionScript(shell);
       for (const entry of COMMANDS) expect(script).toContain(entry.command.split(' ')[0]);
     }
-    expect(completionScript('bash')).toContain('complete -F _gimlet_works gimlet-works gimlet');
+    expect(completionScript('bash')).toContain('complete -F _gimlet_works gimlet-works gimlet hb-citadel');
     expect(completionScript('fish')).toContain('complete -c gimlet-works');
-    expect(completionScript('fish')).toContain('complete -c gimlet');
-    expect(completionScript('zsh')).toContain('#compdef gimlet-works gimlet');
+    expect(completionScript('fish')).toContain('complete -c gimlet ');
+    expect(completionScript('fish')).toContain('complete -c hb-citadel ');
+    expect(completionScript('zsh')).toContain('#compdef gimlet-works gimlet hb-citadel');
 
     const man = manPage();
     expect(man).toContain('.TH GIMLET-WORKS 1');

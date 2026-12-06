@@ -44,7 +44,7 @@ function header(state: TuiState, manifests: readonly ToolManifest[], width: numb
   const total = manifests.length;
   const shown = visible(manifests, state.filter).length;
   const filtered = state.filter === '' ? '' : `  filter: ${state.filter}`;
-  return truncate(`Gimlet Works · ${shown}/${total} tools${filtered}`, width);
+  return truncate(`HB Citadel · ${shown}/${total} tools${filtered}`, width);
 }
 
 function listLines(

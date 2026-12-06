@@ -1,13 +1,15 @@
 # Security policy
 
-Gimlet Works handles credentials, private keys, and files that people
+HB Citadel handles credentials, private keys, and files that people
 expect to be deleted. Two rules follow: nothing leaves the machine, and nothing
 sensitive is written down.
 
-## Reporting a vulnerability
+## Baseline and reporting a vulnerability
+
+HB Citadel is classified as HBSS tier 3 because it handles keys and sensitive files. See [HBSS.md](HBSS.md) for control mapping, evidence and open release gates. Reports are handled as maintainer capacity permits; there is no guaranteed response SLA.
 
 Open a private security advisory on
-[GitHub](https://github.com/James-HoneyBadger/GimletWorks/security/advisories/new)
+[GitHub](https://github.com/James-HoneyBadger/HB_Citadel/security/advisories/new)
 rather than a public issue. Include the tool id, the input, and the expected
 versus actual behaviour. Please do not include real credentials in a report.
 
@@ -146,15 +148,14 @@ what a container can say, only how much work a stranger can ask for.
 The format is specified in [docs/CONTAINER.md](docs/CONTAINER.md), including its
 known limitations.
 
-## Known accepted risks
+## Residual risks and dependency policy
 
-| Finding | Why it is accepted | Revisit when |
-|---|---|---|
-| *None.* The two that used to be listed here — `GHSA-wrw7-89jp-8q8g` (glib `VariantStrIter` unsoundness) and `RUSTSEC-2024-0370` (proc-macro-error unmaintained) — came from Tauri's GTK3 stack and left the tree with it, when the window moved to Electron. Dependabot alert #1 closes with them. | — | — |
-
-There is one dependency graph now, and the `dependency policy` job in CI runs
-`npm audit` over the shipped runtime dependency set, so a new advisory fails the
-build rather than going unnoticed.
+The CI dependency policy audits production dependencies at moderate severity and
+all locked dependencies at high severity. Lower-severity build findings are
+tracked, not automatically accepted. See [HBSS.md](HBSS.md) and the engineering
+review for the current disposition. Upstream dependency compromise, local code
+execution, and platform-specific protection limitations remain in the threat
+model. No independent cryptographic audit is claimed.
 
 ## Release signing
 
@@ -166,8 +167,7 @@ untrusted comment: minisign public key 5F87CFD4343B9B84
 RWSEmzs01M+HX6BEgq9OUX4naG53feGQ01VTaT3SP6Xz1VbX4TXU6ojG
 ```
 
-Anything claiming to be a Gimlet Works release and not signed by that key is
-not one. `scripts/verify-release.sh` uses it by default and fails when the
+A release without a valid signature under a trusted public key has not been authenticated. `scripts/verify-release.sh` uses it by default and fails when the
 signature is missing, when the key does not match, or when any listed file does
 not match its checksum — a partial verification is not a verification.
 
@@ -183,17 +183,11 @@ GitHub's access controls. That is weaker than an offline, passphrase-protected
 key, and it was chosen to get a verifiable release out; it is recorded here
 rather than glossed over.
 
-Rotating to a passphrase-protected key is a five-minute job and needs no code
-change:
-
-```bash
-minisign -G -p release-key.pub -s release-key.sec   # prompted for a passphrase
-gh secret set MINISIGN_SECRET_KEY < release-key.sec # store, then delete the file
-git commit -am "chore(release): rotate the signing key" && git tag -f vX.Y.Z
-```
-
-A rotation is visible: the public key in this file changes, and releases before
-the change verify against the old key only.
+Rotation must be planned before the next release: create a protected key offline,
+keep the old public key available for existing releases, document the transition,
+and qualify the signing workflow with the new key. Do not rewrite published tags
+or expose key material in source, logs or command history. The current CI signing
+path requires qualification before a passphrase-protected key is substituted.
 
 To verify a release:
 
@@ -206,7 +200,7 @@ file does not match its checksum — a partial verification is not a verificatio
 
 ## Reproducible builds
 
-The same tag produces the same binary bytes: absolute paths are remapped, the
+The reproducibility gate checks the specified CLI build outputs: absolute paths are remapped, the
 build is not incremental, and dependencies are locked. The release workflow
 rebuilds the tag from a second directory and refuses to publish when the digests
 differ. That is what makes an independent rebuild a meaningful check rather than

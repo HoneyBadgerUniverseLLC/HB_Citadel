@@ -81,7 +81,7 @@ node <<'NODE' || fail=1
 const desktop = require('./apps/desktop/package.json');
 const build = desktop.build;
 const expected = ['--replaces=gimlet-eye', '--conflicts=gimlet-eye', '--provides=gimlet-eye'];
-if (desktop.productName !== 'Gimlet Works' ||
+if (desktop.productName !== 'HB Citadel' ||
     build.appId !== 'dev.gimletworks.desktop' ||
     build.nsis.guid !== '38f02069-fb9a-59a7-9e5c-f022bf2bf607' ||
     !expected.every((option) => build.deb.fpm.includes(option))) {

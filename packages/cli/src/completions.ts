@@ -63,19 +63,19 @@ ${cases.join('\n')}
         *) COMPREPLY=( $(compgen -W "$flags" -- "$cur") ) ;;
     esac
 }
-complete -F _gimlet_works gimlet-works gimlet
+complete -F _gimlet_works gimlet-works gimlet hb-citadel
 `;
 }
 
 function fish(): string {
   const lines: string[] = [
     '# gimlet-works completion for fish: gimlet-works completions fish > ~/.config/fish/completions/gimlet-works.fish',
-    '# To autoload completion for the legacy alias, also copy that file to gimlet.fish.',
+    '# To autoload completion for the aliases, copy that file to gimlet.fish and hb-citadel.fish.',
   ];
   // Fish quotes with '…', so an apostrophe in a summary has to go rather than
   // close the string early.
   const text = (value: string): string => value.replaceAll("'", '');
-  for (const name of ['gimlet-works', 'gimlet']) {
+  for (const name of ['gimlet-works', 'gimlet', 'hb-citadel']) {
     for (const entry of COMMANDS) {
       const [head, sub] = entry.command.split(' ');
       if (sub === undefined) {
@@ -105,7 +105,7 @@ function zsh(): string {
   const described = COMMANDS.map(
     (entry) => `        '${entry.command.replaceAll("'", '')}:${entry.summary.replaceAll("'", '')}'`,
   );
-  return `#compdef gimlet-works gimlet
+  return `#compdef gimlet-works gimlet hb-citadel
 # gimlet-works completion for zsh: gimlet-works completions zsh > "${'${fpath[1]}'}/_gimlet-works"
 _gimlet_works() {
     local -a commands flags
@@ -138,7 +138,7 @@ export function manPage(): string {
   const command = (entry: CommandEntry): string =>
     `.TP\n.B ${escape(`${entry.command} ${entry.args}`.trim())}\n${escape(entry.summary)}`;
 
-  return `.TH GIMLET-WORKS 1 "" "gimlet-works ${VERSION}" "Gimlet Works manual"
+  return `.TH GIMLET-WORKS 1 "" "gimlet-works ${VERSION}" "HB Citadel manual"
 .SH NAME
 gimlet-works \\- one workbench for system, crypto, and privacy operations
 .SH SYNOPSIS

@@ -7,8 +7,12 @@ This document states the policy.
 
 ## Surfaces
 
-Two programs ship: the `gimlet-works` command line and the desktop app. The
-`gimlet` launcher remains a compatible alias. They share one
+Two programs ship: the command line and the desktop app. HB Citadel adds
+`hb-citadel` while keeping `gimlet-works` and `gimlet` as compatible commands.
+The internal package names, environment variables, installer identifiers and
+state paths are retained; the rebrand does not change encrypted file formats.
+Frozen report and schema files retain their existing labels until a compatible
+presentation-only change can be qualified under the quiet-period policy. They share one
 implementation (`packages/core`), so anything below that names a tool id, a report
 field, or a configuration key applies to both.
 
@@ -58,7 +62,7 @@ rather than rejected.
 The commands and flags below are public API: they are what scripts and packaging
 recipes invoke, so a rename is a breaking change and follows the deprecation
 policy just like a field rename.
-Each command below also works through the legacy `gimlet` launcher.
+Each command below also works through `hb-citadel` and the legacy `gimlet` launcher.
 
 | Command | Purpose | Flags it adds |
 |---|---|---|

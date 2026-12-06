@@ -10,7 +10,9 @@
 | [COMPATIBILITY.md](COMPATIBILITY.md) | check what is public API, how deprecation works, what was removed |
 | [schema/](schema/) | validate a report or a manifest from your own script |
 | [PROVENANCE.md](PROVENANCE.md) | find out where a module began (maintainer note) |
-| [ROADMAP.md](ROADMAP.md) | see phases and their acceptance criteria |
+| [ROADMAP.md](ROADMAP.md) | historical development milestones |
+| [engineering/2026-12-05-review.md](engineering/2026-12-05-review.md) | current engineering priorities |
+| [../HBSS.md](../HBSS.md) | HBSS control mapping and qualification requirements |
 | [ENHANCEMENTS.md](ENHANCEMENTS.md) | pick the next feature; effort and risk per item |
 | [adr/](adr/) | understand why a decision was made and what it cost |
 | [../apps/desktop/README.md](../apps/desktop/README.md) | work on the window: its modules, its shell boundary, and its tests |

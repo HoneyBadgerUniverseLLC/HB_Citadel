@@ -37,6 +37,7 @@ export function failure(error: unknown): Failure {
 }
 
 const MAX_CLIPBOARD = 1_000_000;
+const MAX_AUDIT_LIMIT = 1000;
 
 /**
  * Every channel the window has, with its validation.
@@ -85,7 +86,7 @@ export function registerHandlers({ ipc, api, isWindow, pick, reveal, copy }: Han
 
   ipc.handle('gimlet-works:audit', async (event, limit: unknown) => {
     if (!isWindow(event)) throw new Error('unexpected sender');
-    const count = typeof limit === 'number' && Number.isInteger(limit) && limit > 0 ? limit : 50;
+    const count = typeof limit === 'number' && Number.isInteger(limit) && limit > 0 ? Math.min(limit, MAX_AUDIT_LIMIT) : 50;
     try {
       return await api.audit(count);
     } catch (error) {

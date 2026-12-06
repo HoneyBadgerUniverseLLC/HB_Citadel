@@ -1,3 +1,12 @@
+gimlet-works-toolkit (1.3.0-1) unstable; urgency=medium
+
+  * HB Citadel branding and hb-citadel command, retaining legacy aliases.
+  * Dependency remediation and Node 22 minimum.
+  * Preserve populated legacy profiles and exercise packaged migration.
+  * Bound desktop IPC inputs and audit requests.
+
+ -- HB Citadel maintainers <maintainers@example.invalid>  Sat, 05 Dec 2026 22:50:00 -0600
+
 gimlet-works-toolkit (1.2.0-1) unstable; urgency=medium
 
   * Rename the toolkit to Gimlet Works and transition the gimlet package to
