@@ -4,6 +4,17 @@ All notable changes to Gimlet Works. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.0] — release candidate
+
+- HB Citadel display branding and the additive hb-citadel CLI alias,
+  including shell completion. Existing commands, state and formats remain.
+- Dependency advisory remediation and Node 22 minimum.
+- Preserve populated legacy desktop profiles across successive renames.
+- Bound desktop IPC inputs and audit request limits.
+- Test actual packaged executable migration and restart.
+- Cross-platform packaging smoke checks and safer signing-key handling.
+- No new cryptographic primitive or frozen-format changes.
+
 ## [1.2.0] — 2026-11-02
 
 The rename. The toolkit, its packages, its packaging, and its documentation

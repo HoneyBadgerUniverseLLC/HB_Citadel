@@ -229,6 +229,7 @@ jobs:
         run: |
           npm ci
           npm run build
+          npm run build:desktop
           find packages/*/dist apps/desktop/dist -type f -print0 |
             sort -z | xargs -0 sha256sum > /tmp/here.txt
           sha256sum /tmp/here.txt | awk '{print $1}' > /tmp/here.digest
@@ -240,6 +241,7 @@ jobs:
           cd /tmp/elsewhere
           npm ci
           npm run build
+          npm run build:desktop
           find packages/*/dist apps/desktop/dist -type f -print0 |
             sort -z | xargs -0 sha256sum > /tmp/there.txt
           sha256sum /tmp/there.txt | awk '{print $1}' > /tmp/there.digest
