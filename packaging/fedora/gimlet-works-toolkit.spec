@@ -9,13 +9,13 @@ Summary:        Local workbench for system, crypto, and metadata tasks
 License:        MIT
 URL:            https://github.com/James-HoneyBadger/GimletWorks
 Source0:        %{url}/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
-BuildRequires:  nodejs >= 20
+BuildRequires:  nodejs >= 22
 BuildRequires:  npm
 # The staging script is bash.
 Requires:       bash
 Recommends:     gnupg
 Requires:       glibc
-Requires:       nodejs >= 20
+Requires:       nodejs >= 22
 Provides:       gimlet-eye-toolkit = %{version}-%{release}
 Obsoletes:      gimlet-eye-toolkit <= %{version}-%{release}
 

@@ -102,8 +102,8 @@ step "build the packages"
 docker run --rm -v "$work:/w" -w /w "$IMAGE" bash -euc '
     apt-get update -qq
     apt-get install -y -qq build-essential debhelper curl ca-certificates >/dev/null
-    # The package is TypeScript: the build needs Node 20 and npm, and nothing else.
-    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - >/dev/null
+    # The package is TypeScript: the build needs Node 22 and npm, and nothing else.
+    curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null
     apt-get install -y -qq nodejs >/dev/null
     for kind in old new; do
         cd "/w/$kind"
@@ -131,11 +131,11 @@ step "install, use, upgrade, roll back"
 cat > "$work/inside.sh" <<'INSIDE'
     export DEBIAN_FRONTEND=noninteractive
     # python3 is for this harness (parsing a report), not for the package. Node is
-    # a real dependency: the distro nodejs is 18 and the package needs 20.
+    # a real dependency: the distro nodejs is 18 and the package needs 22.
     apt-get update -qq && apt-get install -y -qq python3 curl ca-certificates >/dev/null
-    curl -fsSL https://deb.nodesource.com/setup_20.x | bash - >/dev/null
+    curl -fsSL https://deb.nodesource.com/setup_22.x | bash - >/dev/null
     apt-get install -y -qq nodejs >/dev/null
-    node --version | grep -qE "^v(2[0-9]|[3-9][0-9])" || { echo "the package needs node 20 or newer"; exit 1; }
+    node --version | grep -qE "^v(2[2-9]|[3-9][0-9])" || { echo "the package needs node 22 or newer"; exit 1; }
     export KEEP_PASS=rehearsal-passphrase
     useradd -m tester
     legacy_home=/home/tester/.config/gimlet

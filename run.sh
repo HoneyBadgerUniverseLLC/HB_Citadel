@@ -60,7 +60,7 @@ ui_stale() { newer_than "$ui_bundle" apps/desktop/src apps/desktop/index.html; }
 
 install_node_deps() {
     [ -d node_modules ] && return 0
-    have npm || fail "npm is required (install Node 20+)"
+    have npm || fail "npm is required (install Node 22+)"
     step "installing dependencies"
     npm ci --silent 2>/dev/null || npm install --silent
 }

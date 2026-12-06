@@ -23,7 +23,7 @@ step() { printf '\n\033[1m== %s\033[0m\n' "$*"; }
 fail() { printf '\033[31msmoke: %s\033[0m\n' "$*" >&2; exit 1; }
 
 [ -x "$CLI" ] || fail "build the CLI first: npm run build"
-command -v node >/dev/null || fail "node 20+ is required"
+command -v node >/dev/null || fail "node 22+ is required"
 
 step "the catalogue"
 count="$("$CLI" tools list --json | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>console.log(JSON.parse(d).length))')"

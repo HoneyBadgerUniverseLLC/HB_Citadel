@@ -92,7 +92,7 @@ packaging, and `.gitignore` keeps the PNG a build output.
 
 ## Requirements
 
-Node 20+. No system webview, no Rust toolchain, and no GTK headers: Electron
+Node 22+. No system webview, no Rust toolchain, and no GTK headers: Electron
 ships its own Chromium, and the shell is TypeScript. The window needs a display,
 which is why the questions the window asks of the runtime — health, a doctor
 snapshot, the catalogue, a run, the audit tail — live in `electron/api.ts` and are

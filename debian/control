@@ -3,8 +3,8 @@ Section: utils
 Priority: optional
 Maintainer: Gimlet Works maintainers <maintainers@example.invalid>
 # One toolchain: the build is TypeScript. scripts/rehearse-upgrade.sh installs
-# Node 20 into a container to prove that.
-Build-Depends: debhelper-compat (= 13), nodejs (>= 20), npm
+# Node 22 into a container to prove that.
+Build-Depends: debhelper-compat (= 13), nodejs (>= 22), npm
 Standards-Version: 4.6.2
 Homepage: https://github.com/James-HoneyBadger/GimletWorks
 Vcs-Git: https://github.com/James-HoneyBadger/GimletWorks.git
@@ -12,7 +12,7 @@ Rules-Requires-Root: no
 
 Package: gimlet-works
 Architecture: any
-Depends: ${misc:Depends}, nodejs (>= 20)
+Depends: ${misc:Depends}, nodejs (>= 22)
 Recommends: gnupg
 Breaks: gimlet (<< ${binary:Version})
 Replaces: gimlet (<< ${binary:Version})
