@@ -10,7 +10,7 @@ pkgdesc="Local workbench for system, crypto, and metadata tasks"
 arch=('x86_64' 'aarch64')
 url="https://github.com/James-HoneyBadger/GimletWorks"
 license=('MIT')
-depends=('gcc-libs' 'nodejs>=20')
+depends=('gcc-libs' 'nodejs>=22')
 provides=("gimlet-eye-toolkit=$pkgver")
 conflicts=('gimlet-eye-toolkit')
 replaces=('gimlet-eye-toolkit')

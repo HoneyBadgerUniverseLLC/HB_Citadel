@@ -31,7 +31,7 @@ is no second binary to keep beside it and nothing to install into a particular
 directory. The desktop app runs the same packages in its own process, so
 installing both is safe.
 
-The CLI needs Node 20+. `gpg` is optional and only needed by `crypto.gpg-*`.
+The CLI needs Node 22+. `gpg` is optional and only needed by `crypto.gpg-*`.
 
 ## State on disk
 

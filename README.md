@@ -111,11 +111,11 @@ dependency of `packages/core`, resolved from the tree, so there is no second
 binary to place beside anything. An optional `GIMLET_WORKS_SIDECAR` can point at a
 separate engine when you want to compare two implementations.
 
-The CLI archives and source-built CLI packages need Node 20 or newer on the
+The CLI archives and source-built CLI packages need Node 22 or newer on the
 system; desktop installers bundle their runtime. Current distributions ship
 older: Debian 12 has 18, Ubuntu 22.04 has 12. Install a newer one from
 [NodeSource](https://github.com/nodesource/distributions) (or Debian backports)
-first, because the CLI distribution package declares `nodejs (>= 20)`.
+first, because the CLI distribution package declares `nodejs (>= 22)`.
 
 The former `gimlet` command and `GIMLET_HOME`/`GIMLET_SIDECAR` variables remain
 supported. Existing state and desktop preferences are reused in place; see the
@@ -226,7 +226,7 @@ make smoke         # end-to-end: the CLI against real files
 make doctor
 ```
 
-Requirements: Node 20+, and `gpg` only if you use `crypto.gpg-*`.
+Requirements: Node 22+, and `gpg` only if you use `crypto.gpg-*`.
 
 ## Documentation
 

@@ -18,7 +18,7 @@ npm run build                                 # every package and the CLI
 `./run.sh --cli system-info` builds whatever is out of date first, if you would
 rather not think about the order.
 
-Requirements: Node 20+. `gpg` is only needed for the OpenPGP interop tools.
+Requirements: Node 22+. `gpg` is only needed for the OpenPGP interop tools.
 
 ## Before you push
 
