@@ -84,6 +84,8 @@ def run(command: list[str], env: dict[str, str], timeout: int) -> tuple[int, str
         finished = subprocess.run(
             command, capture_output=True, text=True, timeout=timeout, env=env, check=False
         )
+    except FileNotFoundError:
+        return -1, "(required executable not found)"
     except subprocess.TimeoutExpired:
         return -1, f"(timed out after {timeout}s)"
     output = (finished.stdout or "") + (finished.stderr or "")
@@ -115,6 +117,8 @@ def main() -> int:
         action="store_true",
         help="Print the Report.data shape each example produced, as JSON, instead of writing the document",
     )
+    parser.add_argument("--public", action="store_true",
+                        help="Omit host inventory and generated password output; redact local paths")
     args = parser.parse_args()
 
     binary = args.binary
@@ -274,6 +278,9 @@ def main() -> int:
         "before quoting a number."
     )
     lines.append("")
+    if args.public:
+        lines.append("Public snapshot: local paths are redacted; host inventory and generated passwords are omitted.")
+        lines.append("")
     lines.append(
         "`scripts/check-tool-reference.sh` fails when a tool exists that this file "
         "does not mention, so a new tool cannot ship undocumented."
@@ -300,7 +307,23 @@ def main() -> int:
             placement = EXAMPLES[tool["id"]]
             arguments = [argument.format(**placeholders) for argument in placement]
             shown = " ".join(["gimlet-works", tool["id"], *arguments])
-            code, output = run([binary, tool["id"], *arguments], env, args.timeout)
+            private_output = args.public and (tool["id"] in {
+                "sysadmin.disk-usage", "sysadmin.failed-login-detector",
+                "sysadmin.kernel-hardening", "sysadmin.network",
+                "sysadmin.system-info", "sysadmin.user-audit", "crypto.passgen"
+            })
+            if private_output:
+                code, output = 0, "(omitted from public reference; run locally)"
+                failed.append(f"{tool['id']} (intentionally omitted: host or password data)")
+            else:
+                code, output = run([binary, tool["id"], *arguments], env, args.timeout)
+            if args.public:
+                for original, replacement in ((str(work), "<temporary-fixture>"),
+                                              (str(ROOT), "<checkout>"),
+                                              (str(pathlib.Path.home()), "<home>")):
+                    shown = shown.replace(original, replacement)
+                    output = output.replace(original, replacement)
+
             body = strip_ansi(output).strip().splitlines()
             keep = body[:OUTPUT_LINES]
             truncated = len(body) > OUTPUT_LINES
@@ -331,7 +354,7 @@ def main() -> int:
 
     lines.append("## Examples that did not run here")
     lines.append("")
-    notes = [f"- setup `{name}`: {state}" for name, state in setup_log.items() if state != "ok"]
+    notes = [f"- setup `{name}`: {state or 'no output'}" for name, state in setup_log.items() if state != "ok"]
     notes += [f"- `{tool}`" for tool in failed]
     if notes:
         lines.extend(notes)
@@ -339,7 +362,11 @@ def main() -> int:
         lines.append("None: every example above ran to completion on this host.")
     lines.append("")
 
-    pathlib.Path(args.out).write_text("\n".join(lines) + "\n")
+    document = "\n".join(lines) + "\n"
+    if args.public:
+        for original, replacement in ((str(work), "<temporary-fixture>"), (str(ROOT), "<checkout>"), (str(pathlib.Path.home()), "<home>")):
+            document = document.replace(original, replacement)
+    pathlib.Path(args.out).write_text(document)
     shutil.rmtree(work, ignore_errors=True)
 
     print(
