@@ -60,6 +60,17 @@ describe('desktop profile migration', () => {
     } finally { rmSync(citadel, { recursive: true, force: true }); }
   });
 
+  it('prefers saved Eye state over empty Works directories after successive renames', () => {
+    const citadel = join(root, 'HB Citadel');
+    mkdirSync(current);
+    mkdirSync(scopedCurrent, { recursive: true });
+    mkdirSync(legacy);
+    writeFileSync(join(legacy, 'window.json'), '{}');
+    expect(desktopProfilePath(citadel, root)).toBe(legacy);
+    mkdirSync(join(current, 'Local Storage'));
+    expect(desktopProfilePath(citadel, root)).toBe(current);
+  });
+
   it('does not silently ignore an invalid profile path', () => {
     writeFileSync(legacy, 'not a directory');
     expect(() => desktopProfilePath(current, root)).toThrow(/not a directory/);
